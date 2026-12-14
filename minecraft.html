@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html><body style="background:#0B0D12;color:#fff;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">
+<div id="status">Loading Minecraft Snapshot (132 MB)...</div>
+<script>
+Promise.all([fetch("part1.txt").then(r=>r.text()), fetch("part2.txt").then(r=>r.text())])
+.then(([a,b])=>{ document.open(); document.write(a+b); document.close(); });
+</script></body></html>

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRYO-AMETHYST // Next-Gen Minecraft Blender Asset</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js for interactive 3D rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts: Space Grotesk, Inter, and JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        blender: {
+                            orange: '#EA7600',
+                            blue: '#265787',
+                            dark: '#1D1D1D',
+                            panel: '#282828',
+                            border: '#3D3D3D'
+                        },
+                        mc: {
+                            emerald: '#10B981',
+                            amethyst: '#A855F7',
+                            cyan: '#06B6D4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Scale up root rem size so everything looks huge and crisp even on ultra-wide / 4K monitors */
+        html {
+            font-size: 18px;
+        }
+        @media (min-width: 1536px) {
+            html {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#0B0D12] text-slate-100 font-sans antialiased selection:bg-mc-cyan selection:text-slate-950 overflow-x-hidden">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-mc-cyan/15 rounded-full blur-[120px]"></div>
+        <div class="absolute top-1/3 -right-40 w-[500px] h-[500px] bg-mc-amethyst/15 rounded-full blur-[140px]"></div>
+        <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-blender-orange/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 backdrop-blur-xl bg-[#0B0D12]/80 border-b border-white/10">
+        <div class="w-full px-6 sm:px-12 py-4 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-mc-cyan via-mc-amethyst to-blender-orange p-[1px]">
+                    <div class="w-full h-full bg-[#0B0D12] rounded-[11px] flex items-center justify-center">
+                        <i class="ph-bold ph-cube text-mc-cyan text-xl"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg tracking-tight text-white">VOXEL<span class="text-mc-cyan">FORGE</span></span>
+                    <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider bg-blender-orange/20 text-blender-orange border border-blender-orange/30 rounded-full">Blender 4.3+</span>
+                </div>
+            </div>
+
+            <!-- Nav Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#viewport-section" class="hover:text-white transition-colors">3D Viewport</a>
+                <a href="#features" class="hover:text-white transition-colors">Block Mechanics</a>
+                <a href="#specs" class="hover:text-white transition-colors">In-Game Stats</a>
+            </div>
+
+            <!-- In-Game Status Badge -->
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-mc-emerald/15 border border-mc-emerald/40 text-mc-emerald font-mono font-semibold text-xs sm:text-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-mc-emerald animate-pulse"></span>
+                    <span>IN-GAME PREVIEW</span>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Hero & Interactive Blender Viewport -->
+    <main class="relative z-10 w-full px-6 sm:px-12 pt-10 pb-24">
+        
+        <!-- Top Announcement Pill -->
+        <div class="flex justify-center lg:justify-start mb-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-xs sm:text-sm font-mono text-slate-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-mc-emerald animate-pulse"></span>
+                <span>UPDATE 1.22 SNAPSHOT READY // <strong class="text-mc-cyan">AETHERIUM CORE BLOCK</strong></span>
+            </div>
+        </div>
+
+        <!-- Hero Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
+            
+            <!-- Left Column: Copy & Value Proposition -->
+            <div class="lg:col-span-5 space-y-7 text-center lg:text-left">
+                <h1 class="font-display text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.05]">
+                    Minecraft's Newest Block, <span class="text-transparent bg-clip-text bg-gradient-to-r from-mc-cyan via-mc-amethyst to-blender-orange">Revealed in 3D.</span>
+                </h1>
+                
+                <p class="text-slate-400 text-base sm:text-lg xl:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    Inspect the official Blender 3D sculpt of the <strong class="text-white">Aetherium Core</strong> coming straight to Minecraft. Explore its procedural crystal shaders, glowing redstone resonance, and shifting states before it drops in the next game update.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#viewport-section" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-slate-950 font-bold text-base sm:text-lg flex items-center justify-center gap-3 shadow-xl shadow-white/10 hover:bg-mc-cyan hover:shadow-mc-cyan/30 transition-all active:scale-95 cursor-pointer">
+                        <i class="ph-fill ph-cube-transparent text-2xl"></i>
+                        <span>Inspect 3D Model</span>
+                        <span class="text-xs font-mono bg-slate-950/10 px-2.5 py-1 rounded-md">LIVE RIG</span>
+                    </a>
+                    
+                    <button onclick="copyBlockCommand()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-medium text-base flex items-center justify-center gap-2.5 transition-all active:scale-95 cursor-pointer">
+                        <i class="ph ph-terminal-window text-xl text-mc-amethyst"></i>
+                        <span>Copy /give Command</span>
+                    </button>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10">
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-white">Level 15</div>
+                        <div class="text-xs sm:text-sm text-slate-400 font-mono mt-1">LIGHT EMISSION</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-mc-cyan">Blast Proof</div>
+                        <div class="text-xs sm:text-sm text-slate-400 font-mono mt-1">1,200 RESISTANCE</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-blender-orange">Netherite+</div>
+                        <div class="text-xs sm:text-sm text-slate-400 font-mono mt-1">REQUIRED TIER</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive 3D Blender Viewport Simulation -->
+            <div id="viewport-section" class="lg:col-span-7">
+                <div class="rounded-2xl bg-blender-dark border border-blender-border shadow-2xl overflow-hidden">
+                    
+                    <!-- Blender Top Header Bar -->
+                    <div class="bg-[#181818] px-4 py-2.5 border-b border-blender-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                        <div class="flex items-center gap-2">
+                            <!-- Traffic light dots -->
+                            <div class="flex items-center gap-1.5 mr-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-blender-panel text-slate-300 flex items-center gap-1.5">
+                                <i class="ph-fill ph-cube text-blender-orange"></i>
+                                Object Mode
+                            </span>
+                            <span class="hidden sm:inline text-slate-500">|</span>
+                            <span class="hidden sm:inline text-slate-400">Collection: <span class="text-slate-200">Aetherium_Core_v2</span></span>
+                        </div>
+
+                        <!-- Viewport Shading Modes -->
+                        <div class="flex items-center gap-1 bg-[#121212] p-1 rounded-lg border border-white/5">
+                            <button id="btn-wireframe" onclick="setShadingMode('wireframe')" title="Wireframe Shading" class="px-2.5 py-1 rounded text-slate-400 hover:text-white transition-colors flex items-center gap-1 cursor-pointer">
+                                <i class="ph ph-globe-hemisphere-west text-sm"></i>
+                                <span class="hidden sm:inline">Wire</span>
+                            </button>
+                            <button id="btn-solid" onclick="setShadingMode('solid')" title="Solid Clay Shading" class="px-2.5 py-1 rounded text-slate-400 hover:text-white transition-colors flex items-center gap-1 cursor-pointer">
+                                <i class="ph-fill ph-circle text-sm"></i>
+                                <span class="hidden sm:inline">Solid</span>
+                            </button>
+                            <button id="btn-rendered" onclick="setShadingMode('rendered')" title="Cycles Rendered Preview" class="px-2.5 py-1 rounded bg-blender-blue text-white font-semibold transition-colors flex items-center gap-1 cursor-pointer">
+                                <i class="ph-fill ph-sparkle text-sm text-mc-cyan"></i>
+                                <span>Rendered</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3D Canvas Container -->
+                    <div class="relative w-full h-[520px] sm:h-[640px] xl:h-[720px] bg-gradient-to-b from-[#161922] to-[#0D0F14] cursor-grab active:cursor-grabbing select-none" id="canvas-wrapper">
+                        <canvas id="blender-canvas" class="w-full h-full block"></canvas>
+
+                        <!-- Top-Left Blender Viewport Stats Overlay -->
+                        <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] leading-relaxed text-slate-400/90 bg-black/40 backdrop-blur-md px-3 py-2 rounded-xl border border-white/5">
+                            <div class="text-white font-semibold flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-blender-orange"></span>
+                                Chunk Fly-Cam (Cycles GPU)
+                            </div>
+                            <div id="coords-readout">XYZ: 0.0 / 4.5 / 8.0</div>
+                            <div>Chunk: 8x8x6 | Blocks: 245</div>
+                            <div id="shader-readout" class="text-mc-cyan mt-0.5">Shader: Aetherium_Crystal_PBR</div>
+                        </div>
+
+                        <!-- Top-Right Reset Camera Button -->
+                        <button onclick="resetFlyCamera()" class="absolute top-3 right-3 z-20 font-mono text-[11px] text-slate-200 bg-black/50 hover:bg-blender-blue backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 flex items-center gap-1.5 transition-colors cursor-pointer">
+                            <i class="ph ph-arrows-counter-clockwise text-mc-cyan"></i>
+                            <span>Reset Pos</span>
+                        </button>
+
+                        <!-- Bottom-Left Touch / On-Screen Fly Pad for Mobile & Quick Click -->
+                        <div class="absolute bottom-3 left-3 z-20 flex items-center gap-1.5 font-mono text-[10px]">
+                            <button onmousedown="keys['Space']=true" onmouseup="keys['Space']=false" onmouseleave="keys['Space']=false" ontouchstart="keys['Space']=true" ontouchend="keys['Space']=false" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-white/20 border border-white/15 text-mc-cyan backdrop-blur-md active:scale-95 select-none cursor-pointer">
+                                ▲ SPACE
+                            </button>
+                            <button onmousedown="keys['ShiftLeft']=true" onmouseup="keys['ShiftLeft']=false" onmouseleave="keys['ShiftLeft']=false" ontouchstart="keys['ShiftLeft']=true" ontouchend="keys['ShiftLeft']=false" class="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-white/20 border border-white/15 text-blender-orange backdrop-blur-md active:scale-95 select-none cursor-pointer">
+                                ▼ SHIFT
+                            </button>
+                        </div>
+
+                        <!-- Bottom-Right Interactive Flight Controls Hint -->
+                        <div class="absolute bottom-3 right-3 pointer-events-none font-mono text-[11px] text-slate-300 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 flex items-center gap-2">
+                            <i class="ph ph-airplane-tilt text-mc-cyan"></i>
+                            <span>WASD Move • Space/Shift Fly • Drag Look</span>
+                        </div>
+                    </div>
+
+                    <!-- Blender Bottom Shader & Rig Properties Panel -->
+                    <div class="bg-blender-panel p-4 border-t border-blender-border">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            
+                            <!-- Core Energy / Emission Slider -->
+                            <div class="w-full sm:w-1/2 space-y-1.5">
+                                <div class="flex justify-between text-xs font-mono">
+                                    <span class="text-slate-300 flex items-center gap-1.5">
+                                        <i class="ph-fill ph-lightning text-mc-cyan"></i>
+                                        Core Emission Strength
+                                    </span>
+                                    <span id="emission-val" class="text-mc-cyan font-bold">2.50 W</span>
+                                </div>
+                                <input type="range" id="emission-slider" min="0.2" max="5.0" step="0.1" value="2.5" class="w-full accent-mc-cyan bg-blender-dark h-2 rounded-lg cursor-pointer">
+                            </div>
+
+                            <!-- Crystal Variant Presets -->
+                            <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2">
+                                <span class="text-xs font-mono text-slate-400 mr-1">Variant:</span>
+                                <button onclick="setVariant('aether')" class="px-3 py-1.5 rounded-lg bg-mc-cyan/20 border border-mc-cyan/50 text-mc-cyan text-xs font-mono font-semibold hover:bg-mc-cyan/30 transition-all cursor-pointer">
+                                    Aether Cyan
+                                </button>
+                                <button onclick="setVariant('amethyst')" class="px-3 py-1.5 rounded-lg bg-mc-amethyst/20 border border-mc-amethyst/50 text-mc-amethyst text-xs font-mono font-semibold hover:bg-mc-amethyst/30 transition-all cursor-pointer">
+                                    Void Amethyst
+                                </button>
+                                <button onclick="setVariant('sculk')" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-emerald-400 text-xs font-mono font-semibold hover:bg-emerald-500/30 transition-all cursor-pointer">
+                                    Overcharged
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Features / Node Setup Bento Grid -->
+        <section id="features" class="mt-28">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs sm:text-sm font-mono uppercase tracking-widest text-blender-orange font-semibold">From Blender Viewport to Overworld</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold mt-3">Sculpted in Blender, Built for Gameplay</h2>
+                <p class="text-slate-400 text-base sm:text-lg mt-4">Prototyped with Cycles shaders and Geometry Nodes to translate rich 3D depth, glowing crystal veins, and reactive states straight into Minecraft.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-mc-cyan/40 transition-colors group">
+                    <div class="w-14 h-14 rounded-xl bg-mc-cyan/10 border border-mc-cyan/20 flex items-center justify-center text-mc-cyan text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-duotone ph-git-merge"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-3">Redstone Resonance</h3>
+                    <p class="text-slate-400 text-base leading-relaxed">
+                        Powers adjacent comparators based on its internal crystal charge, shifting between <span class="text-slate-200">Aether Cyan</span>, <span class="text-slate-200">Void Amethyst</span>, and <span class="text-slate-200">Overcharged</span> states.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-mc-amethyst/40 transition-colors group">
+                    <div class="w-14 h-14 rounded-xl bg-mc-amethyst/10 border border-mc-amethyst/20 flex items-center justify-center text-mc-amethyst text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-duotone ph-sparkle"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-3">Ambient Shard Particles</h3>
+                    <p class="text-slate-400 text-base leading-relaxed">
+                        Originally prototyped in Blender Geometry Nodes—orbiting crystal shards emit dynamic light particles and chime softly when players walk nearby.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-blender-orange/40 transition-colors group">
+                    <div class="w-14 h-14 rounded-xl bg-blender-orange/10 border border-blender-orange/20 flex items-center justify-center text-blender-orange text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-duotone ph-cube-focus"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-3">Deep Dark & End Lore</h3>
+                    <p class="text-slate-400 text-base leading-relaxed">
+                        Spawns naturally inside subterranean Aether Geodes beneath Y=-32, bridging Sculk acoustics with End-dimension crystal energy.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- In-Game Specs Table -->
+        <section id="specs" class="mt-28">
+            <div class="rounded-3xl bg-gradient-to-br from-white/[0.05] to-transparent border border-white/10 p-8 sm:p-12">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-white/10">
+                    <div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold">In-Game Block Properties</h2>
+                        <p class="text-slate-400 text-base mt-1.5">Official snapshot data & Blender reference rig specifications.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-mc-cyan/10 border border-mc-cyan/30 text-mc-cyan font-mono text-sm self-start">
+                        minecraft:aetherium_core
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8 font-mono text-base">
+                    <div class="p-5 rounded-xl bg-black/30 border border-white/5">
+                        <div class="text-slate-500 text-xs mb-1.5">HARDNESS / BLAST RES</div>
+                        <div class="text-white font-semibold">50.0 / 1,200.0</div>
+                    </div>
+                    <div class="p-5 rounded-xl bg-black/30 border border-white/5">
+                        <div class="text-slate-500 text-xs mb-1.5">LUMINANCE LEVEL</div>
+                        <div class="text-white font-semibold">15 (Max Block Light)</div>
+                    </div>
+                    <div class="p-5 rounded-xl bg-black/30 border border-white/5">
+                        <div class="text-slate-500 text-xs mb-1.5">PISTON INTERACTION</div>
+                        <div class="text-white font-semibold">Immovable (Obsidian Tier)</div>
+                    </div>
+                    <div class="p-5 rounded-xl bg-black/30 border border-white/5">
+                        <div class="text-slate-500 text-xs mb-1.5">BLENDER RIG SCALE</div>
+                        <div class="text-white font-semibold">1.0m³ (16x16x16 Voxel)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PLAYABLE MINECRAFT HTML CONTAINER                                   -->
+        <!-- =================================================================== -->
+        <section id="custom-mc-embed" class="mt-28">
+            <div class="rounded-2xl bg-blender-dark border border-blender-border shadow-2xl overflow-hidden">
+                <!-- Game Window Header -->
+                <div class="bg-[#181818] px-5 py-3.5 border-b border-blender-border flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-mono">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-3 h-3 rounded-full bg-mc-emerald animate-pulse"></span>
+                        <span class="text-white font-semibold">PLAYABLE SNAPSHOT BUILD</span>
+                        <span id="loaded-file-label" class="hidden sm:inline text-slate-400">// Source: <code class="text-mc-cyan">minecraft.html</code></span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <!-- Direct Local File Picker (works both locally and in web previews!) -->
+                        <label class="px-4 py-2 rounded-lg bg-mc-cyan/15 hover:bg-mc-cyan/25 border border-mc-cyan/40 text-mc-cyan font-semibold flex items-center gap-2 transition-colors cursor-pointer">
+                            <i class="ph ph-folder-open text-base"></i>
+                            <span>Load Local HTML File</span>
+                            <input type="file" id="mc-file-picker" accept=".html,.htm" class="hidden" onchange="loadLocalMinecraftFile(event)">
+                        </label>
+                        <button onclick="toggleGameFullscreen()" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-2 transition-colors cursor-pointer">
+                            <i class="ph ph-arrows-out text-mc-cyan"></i>
+                            <span>Fullscreen</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Isolated Playable Iframe pointing to minecraft.html in the same folder -->
+                <div id="game-frame-wrapper" class="relative w-full h-[75vh] min-h-[620px] bg-[#090B0F]">
+                    <iframe id="mc-game-iframe" src="minecraft.html" scrolling="no" class="w-full h-full border-0 block overflow-hidden relative z-10" allow="fullscreen; pointer-lock" title="Playable Minecraft HTML"></iframe>
+                    
+                    <!-- Helpful Overlay if minecraft.html isn't found in the current environment -->
+                    <div id="mc-fallback-banner" class="absolute inset-0 z-0 flex flex-col items-center justify-center p-8 text-center pointer-events-none">
+                        <div class="max-w-lg p-6 rounded-2xl border border-dashed border-white/15 bg-black/50 backdrop-blur-sm space-y-3">
+                            <i class="ph-duotone ph-game-controller text-4xl text-mc-cyan"></i>
+                            <div class="font-display font-bold text-lg text-white">Waiting for <code class="text-mc-cyan">minecraft.html</code></div>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                If <code class="text-slate-200">minecraft.html</code> is in the same folder on your computer, open <code class="text-slate-200">index.html</code> directly in your browser—or click <strong class="text-mc-cyan">Load Local HTML File</strong> above to pick it right now!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-[#181818] border border-mc-cyan/50 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 font-mono text-xs">
+            <i class="ph-fill ph-check-circle text-mc-emerald text-lg"></i>
+            <span id="toast-msg">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <script>
+        // Load a local .html file directly into the playable iframe
+        function loadLocalMinecraftFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const iframe = document.getElementById('mc-game-iframe');
+                const banner = document.getElementById('mc-fallback-banner');
+                const label = document.getElementById('loaded-file-label');
+                iframe.removeAttribute('src');
+                iframe.srcdoc = e.target.result;
+                if (banner) banner.style.display = 'none';
+                if (label) label.innerHTML = '// Loaded: <code class="text-mc-emerald">' + file.name + '</code>';
+                showToast('Loaded ' + file.name + ' — Ready to play!');
+            };
+            reader.readAsText(file);
+        }
+
+        // Fullscreen toggle for the playable game container
+        function toggleGameFullscreen() {
+            const wrapper = document.getElementById('game-frame-wrapper');
+            if (!document.fullscreenElement) {
+                wrapper.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        // Toast Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+
+        // Copy /give command
+        function copyBlockCommand() {
+            const cmd = '/give @p minecraft:aetherium_core[minecraft:custom_name="Aetherium Core"] 1';
+            const tempInput = document.createElement('input');
+            tempInput.value = cmd;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Copied: ' + cmd);
+        }
+
+        // ==========================================
+        // THREE.JS INTERACTIVE BLENDER CHUNK SCENE
+        // ==========================================
+        const canvas = document.getElementById('blender-canvas');
+        const wrapper = document.getElementById('canvas-wrapper');
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0D0F14, 0.045);
+
+        const camera = new THREE.PerspectiveCamera(55, wrapper.clientWidth / wrapper.clientHeight, 0.1, 100);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
+        scene.add(ambientLight);
+
+        const sunLight = new THREE.DirectionalLight(0xfff5e4, 1.1);
+        sunLight.position.set(10, 18, 10);
+        scene.add(sunLight);
+
+        const coreLight = new THREE.PointLight(0x06B6D4, 2.5, 14);
+        coreLight.position.set(0, 3.2, 0);
+        scene.add(coreLight);
+
+        // Materials
+        const deepslateMat = new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.9 });
+        const stoneMat = new THREE.MeshStandardMaterial({ color: 0x525866, roughness: 0.85 });
+        const grassMat = new THREE.MeshStandardMaterial({ color: 0x10B981, roughness: 0.75 });
+        const crystalMat = new THREE.MeshPhysicalMaterial({
+            color: 0x06B6D4,
+            emissive: 0x06B6D4,
+            emissiveIntensity: 0.6,
+            roughness: 0.15,
+            transmission: 0.5,
+            transparent: true,
+            opacity: 0.88
+        });
+        const coreMat = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            emissive: 0x06B6D4,
+            emissiveIntensity: 2.5,
+            roughness: 0.2
+        });
+        const frameMat = new THREE.MeshStandardMaterial({
+            color: 0x181b22,
+            metalness: 0.7,
+            roughness: 0.3
+        });
+
+        const allMeshes = [];
+
+        // Build 8x8 Voxel Chunk
+        const boxGeo = new THREE.BoxGeometry(0.98, 0.98, 0.98);
+        for (let x = -4; x < 4; x++) {
+            for (let z = -4; z < 4; z++) {
+                const dist = Math.hypot(x + 0.5, z + 0.5);
+                const height = dist < 2.2 ? 1 : (Math.sin(x * 0.8) + Math.cos(z * 0.8) > 0.5 ? 3 : 2);
+
+                for (let y = 0; y < height; y++) {
+                    let mat = stoneMat;
+                    if (y === 0) mat = deepslateMat;
+                    else if (y === height - 1 && dist >= 2.2) mat = grassMat;
+
+                    const voxel = new THREE.Mesh(boxGeo, mat);
+                    voxel.position.set(x + 0.5, y, z + 0.5);
+                    scene.add(voxel);
+                    allMeshes.push(voxel);
+                }
+
+                // Scattered crystal spikes around the crater
+                if (dist >= 2.3 && dist <= 3.6 && (x + z) % 2 === 0) {
+                    const spire = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), crystalMat);
+                    spire.position.set(x + 0.5, height - 0.1, z + 0.5);
+                    spire.scale.set(0.8, 1.8, 0.8);
+                    scene.add(spire);
+                    allMeshes.push(spire);
+                }
+            }
+        }
+
+        // Centerpiece Aetherium Core Block
+        const coreGroup = new THREE.Group();
+        coreGroup.position.set(0, 3.0, 0);
+        scene.add(coreGroup);
+
+        // Outer Frame Bars
+        const outerCage = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.35, 1.35), frameMat);
+        outerCage.material.wireframe = false;
+        const cageEdges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(new THREE.BoxGeometry(1.4, 1.4, 1.4)),
+            new THREE.LineBasicMaterial({ color: 0x06B6D4 })
+        );
+        coreGroup.add(cageEdges);
+
+        // Translucent Crystal Housing
+        const crystalShell = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.15, 1.15), crystalMat);
+        coreGroup.add(crystalShell);
+        allMeshes.push(crystalShell);
+
+        // Inner Levitating Octahedron Core
+        const innerCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.48, 0), coreMat);
+        coreGroup.add(innerCore);
+        allMeshes.push(innerCore);
+
+        // Orbiting Geometry Nodes Shards
+        const shards = [];
+        const shardGeo = new THREE.OctahedronGeometry(0.14, 0);
+        for (let i = 0; i < 6; i++) {
+            const shard = new THREE.Mesh(shardGeo, crystalMat);
+            coreGroup.add(shard);
+            shards.push({ mesh: shard, angle: (i / 6) * Math.PI * 2, radius: 1.25 + (i % 2) * 0.25, speed: 0.8 + i * 0.1 });
+            allMeshes.push(shard);
+        }
+
+        // Blender Floor Grid Helper
+        const gridHelper = new THREE.GridHelper(20, 20, 0x3D3D3D, 0x22252E);
+        gridHelper.position.y = -0.5;
+        scene.add(gridHelper);
+
+        // ==========================================
+        // WASD + SPACE + SHIFT CREATIVE FLY CONTROLS
+        // ==========================================
+        const keys = {};
+        let yaw = 0;
+        let pitch = -0.28;
+        let isDragging = false;
+        let prevMouse = { x: 0, y: 0 };
+
+        function resetFlyCamera() {
+            camera.position.set(0, 5.2, 8.2);
+            yaw = 0;
+            pitch = -0.32;
+        }
+        resetFlyCamera();
+
+        window.addEventListener('keydown', (e) => {
+            if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code) && document.activeElement === document.body) {
+                e.preventDefault();
+            }
+            keys[e.code] = true;
+        });
+        window.addEventListener('keyup', (e) => {
+            keys[e.code] = false;
+        });
+
+        wrapper.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            prevMouse = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const dx = e.clientX - prevMouse.x;
+            const dy = e.clientY - prevMouse.y;
+            yaw -= dx * 0.005;
+            pitch = Math.max(-Math.PI / 2 + 0.05, Math.min(Math.PI / 2 - 0.05, pitch - dy * 0.005));
+            prevMouse = { x: e.clientX, y: e.clientY };
+        });
+
+        // Touch Look Support
+        wrapper.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                isDragging = true;
+                prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }
+        }, { passive: true });
+        wrapper.addEventListener('touchend', () => isDragging = false);
+        wrapper.addEventListener('touchmove', (e) => {
+            if (!isDragging || e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - prevMouse.x;
+            const dy = e.touches[0].clientY - prevMouse.y;
+            yaw -= dx * 0.006;
+            pitch = Math.max(-Math.PI / 2 + 0.05, Math.min(Math.PI / 2 - 0.05, pitch - dy * 0.006));
+            prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }, { passive: true });
+
+        // Shading Mode Switcher
+        function setShadingMode(mode) {
+            ['wireframe', 'solid', 'rendered'].forEach(m => {
+                const btn = document.getElementById('btn-' + m);
+                btn.className = m === mode
+                    ? 'px-2.5 py-1 rounded bg-blender-blue text-white font-semibold transition-colors flex items-center gap-1 cursor-pointer'
+                    : 'px-2.5 py-1 rounded text-slate-400 hover:text-white transition-colors flex items-center gap-1 cursor-pointer';
+            });
+
+            allMeshes.forEach(mesh => {
+                if (Array.isArray(mesh.material)) return;
+                mesh.material.wireframe = (mode === 'wireframe');
+            });
+
+            coreLight.visible = (mode === 'rendered');
+            crystalMat.emissiveIntensity = mode === 'rendered' ? 0.6 : 0;
+            coreMat.emissiveIntensity = mode === 'rendered' ? parseFloat(document.getElementById('emission-slider').value) : 0.1;
+        }
+
+        // Emission Slider
+        document.getElementById('emission-slider').addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            document.getElementById('emission-val').textContent = val.toFixed(2) + ' W';
+            coreMat.emissiveIntensity = val;
+            coreLight.intensity = val;
+        });
+
+        // Variant Presets
+        function setVariant(type) {
+            const variants = {
+                aether: { hex: 0x06B6D4, name: 'Aetherium_Crystal_PBR' },
+                amethyst: { hex: 0xA855F7, name: 'Void_Amethyst_PBR' },
+                sculk: { hex: 0x10B981, name: 'Overcharged_Sculk_PBR' }
+            };
+            const v = variants[type];
+            crystalMat.color.setHex(v.hex);
+            crystalMat.emissive.setHex(v.hex);
+            coreMat.emissive.setHex(v.hex);
+            coreLight.color.setHex(v.hex);
+            cageEdges.material.color.setHex(v.hex);
+            document.getElementById('shader-readout').textContent = 'Shader: ' + v.name;
+        }
+
+        // Resize Handler
+        function resizeBlenderCanvas() {
+            if (!wrapper) return;
+            const w = wrapper.clientWidth || 600;
+            const h = wrapper.clientHeight || 580;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        }
+        window.addEventListener('resize', resizeBlenderCanvas);
+        resizeBlenderCanvas();
+
+        // Animation Loop
+        const clock = new THREE.Clock();
+        const coordsReadout = document.getElementById('coords-readout');
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const dt = clock.getDelta();
+            const elapsed = clock.getElapsedTime();
+
+            // Update Camera Rotation
+            const euler = new THREE.Euler(pitch, yaw, 0, 'YXZ');
+            camera.quaternion.setFromEuler(euler);
+
+            // Fly Movement (WASD + Space + Shift)
+            const speed = 6.5 * dt;
+            const forward = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+            const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+
+            if (keys['KeyW'] || keys['ArrowUp']) camera.position.addScaledVector(forward, speed);
+            if (keys['KeyS'] || keys['ArrowDown']) camera.position.addScaledVector(forward, -speed);
+            if (keys['KeyA'] || keys['ArrowLeft']) camera.position.addScaledVector(right, -speed);
+            if (keys['KeyD'] || keys['ArrowRight']) camera.position.addScaledVector(right, speed);
+            if (keys['Space']) camera.position.y += speed;
+            if (keys['ShiftLeft'] || keys['ShiftRight']) camera.position.y -= speed;
+
+            coordsReadout.textContent = `XYZ: ${camera.position.x.toFixed(1)} / ${camera.position.y.toFixed(1)} / ${camera.position.z.toFixed(1)}`;
+
+            // Animate Aetherium Core & Shards
+            coreGroup.position.y = 3.0 + Math.sin(elapsed * 2) * 0.18;
+            innerCore.rotation.y = elapsed * 1.4;
+            innerCore.rotation.x = elapsed * 0.9;
+            crystalShell.rotation.y = -elapsed * 0.35;
+
+            shards.forEach((s, idx) => {
+                const a = s.angle + elapsed * s.speed;
+                s.mesh.position.set(
+                    Math.cos(a) * s.radius,
+                    Math.sin(elapsed * 2.5 + idx) * 0.35,
+                    Math.sin(a) * s.radius
+                );
+                s.mesh.rotation.y = elapsed * 2;
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        // Start animation immediately so it works even if window.onload already fired
+        if (document.readyState === 'complete') {
+            animate();
+        } else {
+            window.addEventListener('load', animate);
+        }
+    </script>
+</body>
+</html>
